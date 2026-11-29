@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Ramsey multiplicity of apices of trees and forests"
+  description: >-
+    Proves the commonality of every positive apex extension of a finite tree or
+    a forest of average degree at least one. The argument constructs finite
+    entropy-maximizing conditional extensions and combines the two colours
+    using the finite Goodman identity and Hölder's inequality. The number
+    of labelled monochromatic copies is normalized by the number of vertex maps.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C05", "05D10"]
+
+sources:
+  - title: "An entropy proof of the commonality of apices of trees"
+    authors: ["Hao Chen"]
+    id: "arxiv:2610.29469"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.29469"
+    relationship: "formalizes"
+    note: "Section 1 supplies the multiplicity convention. Section 3 contains the target inequalities."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On Sets of Acquaintances and Strangers at any Party"
+    authors: ["A. W. Goodman"]
+    id: "doi:10.1080/00029890.1959.11989408"
+    type: "paper"
+    location: "https://doi.org/10.1080/00029890.1959.11989408"
+    relationship: "background"
+    note: "The American Mathematical Monthly 66 (1959), 778–783."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "On tripartite common graphs"
+    authors: ["Andrzej Grzesik", "Joonkyung Lee", "Bernard Lidický", "Jan Volec"]
+    id: "doi:10.1017/S0963548322000074"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0963548322000074"
+    relationship: "background"
+    note: "Combinatorics, Probability and Computing 31 (2022), 907–923."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All five compared theorems have unconditional proofs in Solution.
+    The proof sources have zero placeholders. Challenge contains the five
+    statement placeholders mandated by the comparator format.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex (GPT-6 family)"]
+      framework: "Orca, Codex, Lean 4 and Mathlib"
+      tool_setup: "Local Lean and Mathlib v4.35.0-rc2."
+      prompting_notes: "The maintainer supplied the TeX source and the finite Ramsey multiplicity specification."
+
+fidelity:
+  divergences: >-
+    The challenge writes the edge exponent as (n − 2q) + q(k − 1).
+    Direct natural subtraction inside k − 3 changes Lemma 3.1. The graphon form
+    of Lemma 3.2 fails if both colours are replaced directly by complementary
+    loopless finite graphs. The proof uses the exact Goodman correction and
+    proves the two-colour inequality with a uniform epsilon loss. Natural
+    logarithms are used throughout the entropy argument.
+
+review:
+  status: "self-assessed"
+  notes: "Local build and kernel checks. The registry and cross-model reviews are separate."
+
+alignment:
+  namespace: "TreeApicesCommonality"
+  statements:
+    - source: "Chen, Section 1, random-colouring upper bound"
+      lean: "TreeApicesCommonality.ramsey_multiplicity_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Averaging over masks counts each injective vertex map in exactly the required fraction of colourings."
+    - source: "Chen, Lemma 3.1"
+      lean: "TreeApicesCommonality.forest_apex_key_inequality"
+      module: "Solution"
+      status: "proved"
+    - source: "Chen, Lemma 3.2"
+      lean: "TreeApicesCommonality.forest_apex_two_colour"
+      module: "Solution"
+      status: "proved"
+    - source: "Chen, Theorem 1.3"
+      lean: "TreeApicesCommonality.forest_apex_common"
+      module: "Solution"
+      status: "proved"
+    - source: "Chen, Theorem 1.2"
+      lean: "TreeApicesCommonality.tree_apex_common"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Built with Lean 4 and Mathlib from the supplied paper and Palomar project templates."

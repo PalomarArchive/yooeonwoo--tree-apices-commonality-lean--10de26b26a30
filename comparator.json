@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TreeApicesCommonality.forest_apex_key_inequality",
+    "TreeApicesCommonality.forest_apex_two_colour",
+    "TreeApicesCommonality.forest_apex_common",
+    "TreeApicesCommonality.tree_apex_common",
+    "TreeApicesCommonality.ramsey_multiplicity_upper_bound"
+  ],
+  "definition_names": [
+    "TreeApicesCommonality.apexGraph",
+    "TreeApicesCommonality.homCount",
+    "TreeApicesCommonality.homDensity",
+    "TreeApicesCommonality.injHomCount",
+    "TreeApicesCommonality.monoCopyCount",
+    "TreeApicesCommonality.IsCommon",
+    "TreeApicesCommonality.K2",
+    "TreeApicesCommonality.K3",
+    "TreeApicesCommonality.P2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
